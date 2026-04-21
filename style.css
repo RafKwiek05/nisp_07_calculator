@@ -1,59 +1,105 @@
+/* style.css */
+:root {
+    --bg-color: #000000;
+    --display-text: #ffffff;
+    --btn-function: #a5a5a5;
+    --btn-function-hover: #d4d4d2;
+    --btn-operator: #ff9f0a;
+    --btn-operator-hover: #fbc78d;
+    --btn-number: #333333;
+    --btn-number-hover: #737373;
+    --text-dark: #000000;
+    --text-light: #ffffff;
+}
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: #f4f4f9;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #1c1c1c;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
 }
 
 .calculator {
-    background-color: #333;
+    width: 320px;
+    background-color: var(--bg-color);
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    border-radius: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.display-container {
+    padding: 20px 10px;
+    text-align: right;
 }
 
 #display {
     width: 100%;
-    height: 50px;
-    font-size: 1.5rem;
-    text-align: right;
-    margin-bottom: 10px;
-    padding: 10px;
-    box-sizing: border-box;
+    background: transparent;
     border: none;
-    border-radius: 5px;
-    background: #eee;
+    color: var(--display-text);
+    font-size: 5rem;
+    font-weight: 300;
+    text-align: right;
+    outline: none;
+    pointer-events: none;
+    letter-spacing: -2px;
 }
 
 .buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    gap: 12px;
 }
 
-button {
-    padding: 20px;
-    font-size: 1.2rem;
+.btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
     border: none;
-    border-radius: 5px;
+    font-size: 1.5rem;
+    font-weight: 500;
     cursor: pointer;
-    background-color: #555;
-    color: white;
-    transition: background 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: filter 0.2s;
 }
 
-button:hover {
-    background-color: #777;
+.btn:active {
+    filter: brightness(1.5);
 }
 
-.btn-equal {
+/* Kolory przycisków */
+.btn-function {
+    background-color: var(--btn-function);
+    color: var(--text-dark);
+}
+
+.btn-operator {
+    background-color: var(--btn-operator);
+    color: var(--text-light);
+    font-size: 2rem;
+}
+
+.btn-number {
+    background-color: var(--btn-number);
+    color: var(--text-light);
+}
+
+/* Specyficzny przycisk zero */
+.btn-zero {
     grid-column: span 2;
-    background-color: #ff9500;
+    width: 152px; /* 70*2 + 12 gap */
+    border-radius: 35px;
+    justify-content: flex-start;
+    padding-left: 27px;
 }
 
-.btn-clear {
-    grid-column: span 3;
-    background-color: #ff3b30;
-}
+/* Hover effects */
+.btn-function:hover { background-color: var(--btn-function-hover); }
+.btn-operator:hover { background-color: var(--btn-operator-hover); }
+.btn-number:hover { background-color: var(--btn-number-hover); }
