@@ -103,3 +103,28 @@ body {
 .btn-function:hover { background-color: var(--btn-function-hover); }
 .btn-operator:hover { background-color: var(--btn-operator-hover); }
 .btn-number:hover { background-color: var(--btn-number-hover); }
+
+.mode-switcher {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    background: #222;
+    border-radius: 10px;
+}
+
+.btn-toggle {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-toggle:hover {
+    background: #666;
+}
